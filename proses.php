@@ -91,3 +91,17 @@ if ($tarikh_keluar != '' && $tarikh_masuk != '') {
     }
 
 }
+
+// 4. JIKA ADA ERROR
+
+if (!empty($errors)) {
+
+    $_SESSION['errors'] = $errors;
+
+    $_SESSION['old'] = $data;
+
+    header("Location: index.php");
+
+    exit();
+
+}
