@@ -105,3 +105,7 @@ if (!empty($errors)) {
     exit();
 
 }
+
+// 5. SIMPAN DATA KE SESSION
+
+$_SESSION['permohonan'] = $data;
