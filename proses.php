@@ -24,3 +24,70 @@ $data = [
     'tarikh_keluar' => $tarikh_keluar,
     'tarikh_masuk' => $tarikh_masuk
 ];
+
+// 3. VALIDATION INPUT
+
+$errors = [];
+
+// Semak nama
+if ($nama == '') {
+    $errors['nama'] = 'Sila masukkan nama penuh.';
+}
+
+// Semak nombor matrik
+if ($no_matrik == '') {
+    $errors['no_matrik'] = 'Sila masukkan nombor matrik.';
+}
+
+// Semak nombor telefon
+if ($no_tel == '') {
+
+    $errors['no_tel'] = 'Sila masukkan nombor telefon.';
+
+} elseif (!preg_match('/^[0-9]+$/', $no_tel)) {
+
+    $errors['no_tel'] = 'Nombor telefon mestilah angka sahaja.';
+
+} elseif (strlen($no_tel) < 10 || strlen($no_tel) > 12) {
+
+    $errors['no_tel'] = 'Nombor telefon mestilah 10 hingga 12 digit.';
+
+}
+
+// Semak tarikh keluar
+if ($tarikh_keluar == '') {
+    $errors['tarikh_keluar'] = 'Sila pilih tarikh keluar.';
+}
+
+// Semak tarikh masuk
+if ($tarikh_masuk == '') {
+    $errors['tarikh_masuk'] = 'Sila pilih tarikh masuk.';
+}
+
+
+// Semak kesahihan tarikh
+if ($tarikh_keluar != '' && $tarikh_masuk != '') {
+
+    $keluar = DateTime::createFromFormat('!Y-m-d', $tarikh_keluar);
+    $masuk = DateTime::createFromFormat('!Y-m-d', $tarikh_masuk);
+
+    if (!$keluar || $keluar->format('Y-m-d') != $tarikh_keluar) {
+
+        $errors['tarikh_keluar'] = 'Tarikh keluar tidak sah.';
+
+    }
+
+    if (!$masuk || $masuk->format('Y-m-d') != $tarikh_masuk) {
+
+        $errors['tarikh_masuk'] = 'Tarikh masuk tidak sah.';
+
+    }
+
+    if ($keluar && $masuk && $masuk <= $keluar) {
+
+        $errors['tarikh_masuk'] =
+        'Tarikh masuk mestilah selepas tarikh keluar.';
+
+    }
+
+}
