@@ -134,3 +134,54 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 
 }
+
+// 8. INSERT DAN UPDATE DATA
+
+$sql = "INSERT INTO permohonan
+        (id, nama, no_matrik, no_tel, tarikh_keluar, tarikh_masuk)
+
+        VALUES (1, ?, ?, ?, ?, ?)
+
+        ON DUPLICATE KEY UPDATE
+
+        nama = VALUES(nama),
+        no_matrik = VALUES(no_matrik),
+        no_tel = VALUES(no_tel),
+        tarikh_keluar = VALUES(tarikh_keluar),
+        tarikh_masuk = VALUES(tarikh_masuk)";
+
+
+// Sediakan statement
+$stmt = $conn->prepare($sql);
+
+// Masukkan data
+$stmt->bind_param(
+    "sssss",
+    $nama,
+    $no_matrik,
+    $no_tel,
+    $tarikh_keluar,
+    $tarikh_masuk
+);
+
+
+// Jalankan query
+if ($stmt->execute()) {
+
+    // Berjaya simpan data
+    header("Location: index.php");
+
+    exit();
+
+} else {
+
+    die("Gagal menyimpan data: " . $stmt->error);
+
+}
+
+
+// Tutup sambungan
+$stmt->close();
+$conn->close();
+
+?>
