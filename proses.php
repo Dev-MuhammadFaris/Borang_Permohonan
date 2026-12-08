@@ -109,3 +109,12 @@ if (!empty($errors)) {
 // 5. SIMPAN DATA KE SESSION
 
 $_SESSION['permohonan'] = $data;
+
+// 6. SIMPAN DATA KE COOKIES
+
+setcookie(
+    'permohonan',
+    json_encode($data),
+    time() + 60,
+    '/'
+);
