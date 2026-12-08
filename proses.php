@@ -14,3 +14,13 @@ $no_matrik = trim($_POST['no_matrik'] ?? '');
 $no_tel = trim($_POST['no_tel'] ?? '');
 $tarikh_keluar = $_POST['tarikh_keluar'] ?? '';
 $tarikh_masuk = $_POST['tarikh_masuk'] ?? '';
+
+// 2. SIMPAN DATA SEMENTARA
+
+$data = [
+    'nama' => $nama,
+    'no_matrik' => $no_matrik,
+    'no_tel' => $no_tel,
+    'tarikh_keluar' => $tarikh_keluar,
+    'tarikh_masuk' => $tarikh_masuk
+];
