@@ -94,3 +94,23 @@ elseif ($view == 'mysql') {
         </p>
 
     </div>
+
+     <!-- TIGA BUTANG -->
+    <div class="d-flex justify-content-end gap-2 mb-3">
+
+        <a href="?view=session"
+        class="btn btn-primary">
+            Session
+        </a>
+
+        <a href="?view=cookies"
+        class="btn btn-success">
+            Cookies
+        </a>
+
+        <a href="?view=mysql"
+        class="btn btn-dark">
+            MySQL
+        </a>
+
+    </div>
