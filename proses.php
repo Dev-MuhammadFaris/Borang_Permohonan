@@ -118,3 +118,19 @@ setcookie(
     time() + 60,
     '/'
 );
+
+// 7. SAMBUNGAN MYSQL
+
+$conn = new mysqli(
+    "localhost",
+    "root",
+    "",
+    "kamsis_db"
+);
+
+// Semak sambungan
+if ($conn->connect_error) {
+
+    die("Connection failed: " . $conn->connect_error);
+
+}
