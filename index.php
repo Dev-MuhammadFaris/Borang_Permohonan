@@ -240,3 +240,55 @@ elseif ($view == 'mysql') {
         </div>
 
     </div>
+
+    <!-- PAPARAN DATA -->
+    <?php if ($view != ''): ?>
+
+        <div class="card shadow-sm mt-4">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5 class="mb-0">
+                    Paparan Data <?= htmlspecialchars(ucfirst($view)) ?>
+                </h5>
+
+            </div>
+
+
+            <div class="card-body">
+
+                <?php if ($data && is_array($data)): ?>
+
+                    <?php foreach ($data as $key => $value): ?>
+
+                        <div class="mb-2">
+
+                            <strong>
+                                <?= htmlspecialchars($key) ?>:
+                            </strong>
+
+                            <?= htmlspecialchars((string)$value) ?>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                <?php else: ?>
+
+                    <p class="text-danger mb-0">
+                        Tiada data dijumpai.
+                    </p>
+
+                <?php endif; ?>
+
+            </div>
+
+        </div>
+
+    <?php endif; ?>
+
+
+</div>
+
+</body>
+</html>
