@@ -114,3 +114,129 @@ elseif ($view == 'mysql') {
         </a>
 
     </div>
+
+    <!-- BORANG PERMOHONAN -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+                Maklumat Pemohon
+            </h5>
+
+        </div>
+
+
+        <div class="card-body">
+
+            <form action="proses.php" method="POST">
+
+                <!-- NAMA -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nama Penuh
+                    </label>
+
+                    <input type="text"
+                    name="nama"
+                    class="form-control"
+                    value="<?= oldValue('nama') ?>">
+
+                    <small class="text-danger">
+                        <?= htmlspecialchars($errors['nama'] ?? '') ?>
+                    </small>
+
+                </div>
+
+
+                <!-- NO MATRIK -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombor Matrik
+                    </label>
+
+                    <input type="text"
+                    name="no_matrik"
+                    class="form-control"
+                    value="<?= oldValue('no_matrik') ?>">
+
+                    <small class="text-danger">
+                        <?= htmlspecialchars($errors['no_matrik'] ?? '') ?>
+                    </small>
+
+                </div>
+
+
+                <!-- NO TELEFON -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Nombor Telefon
+                    </label>
+
+                    <input type="text"
+                    name="no_tel"
+                    class="form-control"
+                    value="<?= oldValue('no_tel') ?>">
+
+                    <small class="text-danger">
+                        <?= htmlspecialchars($errors['no_tel'] ?? '') ?>
+                    </small>
+
+                </div>
+
+
+                <!-- TARIKH KELUAR -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tarikh Keluar
+                    </label>
+
+                    <input type="date"
+                    name="tarikh_keluar"
+                    class="form-control"
+                    value="<?= oldValue('tarikh_keluar') ?>">
+
+                    <small class="text-danger">
+                        <?= htmlspecialchars($errors['tarikh_keluar'] ?? '') ?>
+                    </small>
+
+                </div>
+
+
+                <!-- TARIKH MASUK -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Tarikh Masuk
+                    </label>
+
+                    <input type="date"
+                    name="tarikh_masuk"
+                    class="form-control"
+                    value="<?= oldValue('tarikh_masuk') ?>">
+
+                    <small class="text-danger">
+                        <?= htmlspecialchars($errors['tarikh_masuk'] ?? '') ?>
+                    </small>
+
+                </div>
+
+
+                <!-- BUTTON SUBMIT -->
+                <button type="submit"
+                name="submit"
+                class="btn btn-primary w-100">
+
+                    Submit
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
