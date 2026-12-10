@@ -71,13 +71,14 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Nama Penuh
+                        Nama Penuh <span class="text-danger">*</span>
                     </label>
 
                     <input type="text"
                     name="nama"
                     class="form-control"
-                    value="<?= oldValue('nama') ?>">
+                    value="<?= oldValue('nama') ?>"
+                    requred>
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['nama'] ?? '') ?>
@@ -90,13 +91,14 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Nombor Matrik
+                        Nombor Matrik <span class="text-danger">*</span>
                     </label>
 
                     <input type="text"
                     name="no_matrik"
                     class="form-control"
-                    value="<?= oldValue('no_matrik') ?>">
+                    value="<?= oldValue('no_matrik') ?>"
+                    requred>
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['no_matrik'] ?? '') ?>
@@ -109,13 +111,14 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Nombor Telefon
+                        Nombor Telefon <span class="text-danger">*</span>
                     </label>
 
                     <input type="text"
                     name="no_tel"
                     class="form-control"
-                    value="<?= oldValue('no_tel') ?>">
+                    value="<?= oldValue('no_tel') ?>"
+                    requred>
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['no_tel'] ?? '') ?>
@@ -128,13 +131,14 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Tarikh Keluar
+                        Tarikh Keluar <span class="text-danger">*</span>
                     </label>
 
                     <input type="date"
                     name="tarikh_keluar"
                     class="form-control"
-                    value="<?= oldValue('tarikh_keluar') ?>">
+                    value="<?= oldValue('tarikh_keluar') ?>"
+                    requred>
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['tarikh_keluar'] ?? '') ?>
@@ -147,13 +151,14 @@
                 <div class="mb-3">
 
                     <label class="form-label">
-                        Tarikh Masuk
+                        Tarikh Masuk <span class="text-danger">*</span>
                     </label>
 
                     <input type="date"
                     name="tarikh_masuk"
                     class="form-control"
-                    value="<?= oldValue('tarikh_masuk') ?>">
+                    value="<?= oldValue('tarikh_masuk') ?>"
+                    requred>
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['tarikh_masuk'] ?? '') ?>
