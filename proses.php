@@ -165,12 +165,11 @@ $stmt->bind_param(
 );
 
 
-// Jalankan query
 if ($stmt->execute()) {
 
-    // Berjaya simpan data
-    header("Location: index.php");
+    $_SESSION['old'] = $data;
 
+    header("Location: index.php");
     exit();
 
 } else {

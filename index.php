@@ -1,34 +1,41 @@
 <?php
 session_start();
 
+// Ambil mesej error dan data lama
 $errors = $_SESSION['errors'] ?? [];
 $old = $_SESSION['old'] ?? [];
 
 unset($_SESSION['errors'], $_SESSION['old']);
 
+// Tentukan paparan
 $view = $_GET['view'] ?? '';
 
-$data = null;
+// Data untuk dimasukkan ke dalam input
+$formData = $old;
 
+// Fungsi mendapatkan nilai input
 function oldValue($field) {
-    global $old;
-    return htmlspecialchars($old[$field] ?? '');
+    global $formData;
+    return htmlspecialchars($formData[$field] ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+// SESSION
 if ($view == 'session') {
 
-    $data = $_SESSION['permohonan'] ?? null;
+    $formData = $_SESSION['permohonan'] ?? [];
 
 }
 
+// COOKIES
 elseif ($view == 'cookies') {
 
     if (isset($_COOKIE['permohonan'])) {
-        $data = json_decode($_COOKIE['permohonan'], true);
+        $formData = json_decode($_COOKIE['permohonan'], true) ?? [];
     }
 
 }
 
+// MYSQL
 elseif ($view == 'mysql') {
 
     $conn = new mysqli(
@@ -43,17 +50,15 @@ elseif ($view == 'mysql') {
     }
 
     $sql = "SELECT * FROM permohonan WHERE id = 1";
-
     $result = $conn->query($sql);
 
     if ($result && $result->num_rows > 0) {
-        $data = $result->fetch_assoc();
+        $formData = $result->fetch_assoc();
     }
 
     $conn->close();
-
 }
 
+// Panggil paparan borang
 require 'borang.view.php';
 ?>
-
