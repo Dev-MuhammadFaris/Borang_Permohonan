@@ -20,18 +20,7 @@
 
 <div class="container py-4">
 
-    <!-- TAJUK -->
-    <div class="text-center mb-4">
-
-        <h3>BORANG PERMOHONAN BERMALAM</h3>
-
-        <p class="text-muted">
-            Kolej Kediaman (Kamsis)
-        </p>
-
-    </div>
-
-     <!-- TIGA BUTANG -->
+    <!-- TIGA BUTANG -->
     <div class="d-flex justify-content-end gap-2 mb-3">
 
         <a href="?view=session"
@@ -50,6 +39,19 @@
         </a>
 
     </div>
+
+    <!-- TAJUK -->
+    <div class="text-center mb-4">
+
+        <h3>BORANG PERMOHONAN BERMALAM</h3>
+
+        <p class="text-muted">
+            Kolej Kediaman (Kamsis)
+        </p>
+
+    </div>
+
+     
 
     <!-- BORANG PERMOHONAN -->
     <div class="card shadow-sm">
@@ -77,8 +79,8 @@
                     <input type="text"
                     name="nama"
                     class="form-control"
-                    value="<?= oldValue('nama') ?>"
-                    required>
+                    value="<?= oldValue('nama') ?>">
+                
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['nama'] ?? '') ?>
@@ -97,8 +99,8 @@
                     <input type="text"
                     name="no_matrik"
                     class="form-control"
-                    value="<?= oldValue('no_matrik') ?>"
-                    required>
+                    value="<?= oldValue('no_matrik') ?>">
+                    
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['no_matrik'] ?? '') ?>
@@ -117,8 +119,8 @@
                     <input type="text"
                     name="no_tel"
                     class="form-control"
-                    value="<?= oldValue('no_tel') ?>"
-                    required>
+                    value="<?= oldValue('no_tel') ?>">
+                    
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['no_tel'] ?? '') ?>
@@ -137,8 +139,8 @@
                     <input type="date"
                     name="tarikh_keluar"
                     class="form-control"
-                    value="<?= oldValue('tarikh_keluar') ?>"
-                    required>
+                    value="<?= oldValue('tarikh_keluar') ?>">
+                    
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['tarikh_keluar'] ?? '') ?>
@@ -157,8 +159,8 @@
                     <input type="date"
                     name="tarikh_masuk"
                     class="form-control"
-                    value="<?= oldValue('tarikh_masuk') ?>"
-                    required>
+                    value="<?= oldValue('tarikh_masuk') ?>">
+                    
 
                     <small class="text-danger">
                         <?= htmlspecialchars($errors['tarikh_masuk'] ?? '') ?>
